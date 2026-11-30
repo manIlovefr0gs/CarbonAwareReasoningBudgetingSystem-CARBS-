@@ -1,0 +1,23 @@
+# Evaluation, main case. Relative paths are relative to the folder of this file.
+# Judgment, energy, budgets and CI metric come from the artifacts of the policy generator.
+
+[run]
+results_dir  = "../../data/results"                
+policies_dir = "../../outputs/policies/DE"         
+output_dir   = "../../outputs/evaluation/DE"
+models       = ["r1-distill-qwen-1.5b", "r1-distill-qwen-7b", "r1-distill-llama-8b"]
+weights      = "level"        
+
+[carbon]
+csv = "../../data/ci/DE-2025-hourly.csv"       
+
+[energy]
+window_factors = "../../data/results/window_factors"
+
+
+
+# Grid comparison (python main.py plots grids); python main.py eval ignores this section.
+# The results of a country are next to output_dir: ../../outputs/evaluation/<country>
+[grids]
+countries  = ["PL", "DE", "FR"]              # compared countries, order = x axis
+output_dir = "../../outputs/evaluation/grids"    # the figures are written here

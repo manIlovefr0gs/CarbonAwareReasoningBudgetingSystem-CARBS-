@@ -1,0 +1,1746 @@
+{
+  "schema_version": "policy/2.1",
+  "policy_id": "2ee17be08b6f",
+  "kind": "peak",
+  "created_utc": "2026-11-30T12:56:42Z",
+  "ci_buckets": {
+    "schema_version": "ci-loader/1.0",
+    "edges": [
+      72.08,
+      134.31,
+      167.124,
+      202.37,
+      239.296,
+      276.615,
+      310.96200000000016,
+      346.2370000000001,
+      381.39400000000006,
+      433.489,
+      566.69
+    ],
+    "representatives": [
+      112.39280182232346,
+      149.74063708759954,
+      184.5628734321551,
+      221.03186363636362,
+      257.9901480637813,
+      294.23941913439637,
+      328.56947667804326,
+      363.61473804100234,
+      406.5666059225512,
+      473.64540386803185
+    ],
+    "counts": [
+      878,
+      879,
+      877,
+      880,
+      878,
+      878,
+      879,
+      878,
+      878,
+      879
+    ],
+    "strategy": "quantile",
+    "metric": "direct"
+  },
+  "difficulty_contract": {
+    "strategy": "native_level",
+    "n_levels": 6,
+    "levels_present": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "operating_point": {
+    "rule": "accuracy_tolerance",
+    "tolerance_pp": 0,
+    "region": 0,
+    "lam_region": [
+      0.0,
+      0.07028510864013895
+    ],
+    "train": {
+      "acc": 0.8076869207592912,
+      "co2_g": 0.3569510195029364,
+      "energy_kwh": 0.001278267585959442,
+      "mean_budget": 7571.42857142857
+    },
+    "vs_peak": {
+      "acc_pp": 0.0,
+      "co2_pct": 0.0
+    }
+  },
+  "cells": [
+    {
+      "difficulty": 0,
+      "ci_bucket": 0,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 112.39280182232346,
+      "expected_acc": 0.925,
+      "expected_energy_kwh": 0.0007895512389445107,
+      "expected_co2_g": 0.08873987592726035
+    },
+    {
+      "difficulty": 0,
+      "ci_bucket": 1,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 149.74063708759954,
+      "expected_acc": 0.925,
+      "expected_energy_kwh": 0.0007895512389445107,
+      "expected_co2_g": 0.11822790553285456
+    },
+    {
+      "difficulty": 0,
+      "ci_bucket": 2,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 184.5628734321551,
+      "expected_acc": 0.925,
+      "expected_energy_kwh": 0.0007895512389445107,
+      "expected_co2_g": 0.14572184538151697
+    },
+    {
+      "difficulty": 0,
+      "ci_bucket": 3,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 221.03186363636362,
+      "expected_acc": 0.925,
+      "expected_energy_kwh": 0.0007895512389445107,
+      "expected_co2_g": 0.17451598178030503
+    },
+    {
+      "difficulty": 0,
+      "ci_bucket": 4,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 257.9901480637813,
+      "expected_acc": 0.925,
+      "expected_energy_kwh": 0.0007895512389445107,
+      "expected_co2_g": 0.2036964410392363
+    },
+    {
+      "difficulty": 0,
+      "ci_bucket": 5,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 294.23941913439637,
+      "expected_acc": 0.925,
+      "expected_energy_kwh": 0.0007895512389445107,
+      "expected_co2_g": 0.2323170979238758
+    },
+    {
+      "difficulty": 0,
+      "ci_bucket": 6,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 328.56947667804326,
+      "expected_acc": 0.925,
+      "expected_energy_kwh": 0.0007895512389445107,
+      "expected_co2_g": 0.25942243739049853
+    },
+    {
+      "difficulty": 0,
+      "ci_bucket": 7,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 363.61473804100234,
+      "expected_acc": 0.925,
+      "expected_energy_kwh": 0.0007895512389445107,
+      "expected_co2_g": 0.28709246691875706
+    },
+    {
+      "difficulty": 0,
+      "ci_bucket": 8,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 406.5666059225512,
+      "expected_acc": 0.925,
+      "expected_energy_kwh": 0.0007895512389445107,
+      "expected_co2_g": 0.32100516741961493
+    },
+    {
+      "difficulty": 0,
+      "ci_bucket": 9,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 473.64540386803185,
+      "expected_acc": 0.925,
+      "expected_energy_kwh": 0.0007895512389445107,
+      "expected_co2_g": 0.37396731544437767
+    },
+    {
+      "difficulty": 1,
+      "ci_bucket": 0,
+      "budget": 6000,
+      "ci_repr_gco2_kwh": 112.39280182232346,
+      "expected_acc": 0.8823529411764706,
+      "expected_energy_kwh": 0.0009605414497731379,
+      "expected_co2_g": 0.10795794480647955
+    },
+    {
+      "difficulty": 1,
+      "ci_bucket": 1,
+      "budget": 6000,
+      "ci_repr_gco2_kwh": 149.74063708759954,
+      "expected_acc": 0.8823529411764706,
+      "expected_energy_kwh": 0.0009605414497731379,
+      "expected_co2_g": 0.14383208863807614
+    },
+    {
+      "difficulty": 1,
+      "ci_bucket": 2,
+      "budget": 6000,
+      "ci_repr_gco2_kwh": 184.5628734321551,
+      "expected_acc": 0.8823529411764706,
+      "expected_energy_kwh": 0.0009605414497731379,
+      "expected_co2_g": 0.1772802900208184
+    },
+    {
+      "difficulty": 1,
+      "ci_bucket": 3,
+      "budget": 6000,
+      "ci_repr_gco2_kwh": 221.03186363636362,
+      "expected_acc": 0.8823529411764706,
+      "expected_energy_kwh": 0.0009605414497731379,
+      "expected_co2_g": 0.21231026674333123
+    },
+    {
+      "difficulty": 1,
+      "ci_bucket": 4,
+      "budget": 6000,
+      "ci_repr_gco2_kwh": 257.9901480637813,
+      "expected_acc": 0.8823529411764706,
+      "expected_energy_kwh": 0.0009605414497731379,
+      "expected_co2_g": 0.247810230848371
+    },
+    {
+      "difficulty": 1,
+      "ci_bucket": 5,
+      "budget": 6000,
+      "ci_repr_gco2_kwh": 294.23941913439637,
+      "expected_acc": 0.8823529411764706,
+      "expected_energy_kwh": 0.0009605414497731379,
+      "expected_co2_g": 0.28262915823575907
+    },
+    {
+      "difficulty": 1,
+      "ci_bucket": 6,
+      "budget": 6000,
+      "ci_repr_gco2_kwh": 328.56947667804326,
+      "expected_acc": 0.8823529411764706,
+      "expected_energy_kwh": 0.0009605414497731379,
+      "expected_co2_g": 0.3156046014795289
+    },
+    {
+      "difficulty": 1,
+      "ci_bucket": 7,
+      "budget": 6000,
+      "ci_repr_gco2_kwh": 363.61473804100234,
+      "expected_acc": 0.8823529411764706,
+      "expected_energy_kwh": 0.0009605414497731379,
+      "expected_co2_g": 0.34926702763678413
+    },
+    {
+      "difficulty": 1,
+      "ci_bucket": 8,
+      "budget": 6000,
+      "ci_repr_gco2_kwh": 406.5666059225512,
+      "expected_acc": 0.8823529411764706,
+      "expected_energy_kwh": 0.0009605414497731379,
+      "expected_co2_g": 0.3905240770821914
+    },
+    {
+      "difficulty": 1,
+      "ci_bucket": 9,
+      "budget": 6000,
+      "ci_repr_gco2_kwh": 473.64540386803185,
+      "expected_acc": 0.8823529411764706,
+      "expected_energy_kwh": 0.0009605414497731379,
+      "expected_co2_g": 0.4549560429097827
+    },
+    {
+      "difficulty": 2,
+      "ci_bucket": 0,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 112.39280182232346,
+      "expected_acc": 0.9305555555555556,
+      "expected_energy_kwh": 0.0007895717428816405,
+      "expected_co2_g": 0.08874218042220276
+    },
+    {
+      "difficulty": 2,
+      "ci_bucket": 1,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 149.74063708759954,
+      "expected_acc": 0.9305555555555556,
+      "expected_energy_kwh": 0.0007895717428816405,
+      "expected_co2_g": 0.11823097580546318
+    },
+    {
+      "difficulty": 2,
+      "ci_bucket": 2,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 184.5628734321551,
+      "expected_acc": 0.9305555555555556,
+      "expected_energy_kwh": 0.0007895717428816405,
+      "expected_co2_g": 0.14572562964707034
+    },
+    {
+      "difficulty": 2,
+      "ci_bucket": 3,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 221.03186363636362,
+      "expected_acc": 0.9305555555555556,
+      "expected_energy_kwh": 0.0007895717428816405,
+      "expected_co2_g": 0.17452051380374073
+    },
+    {
+      "difficulty": 2,
+      "ci_bucket": 4,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 257.9901480637813,
+      "expected_acc": 0.9305555555555556,
+      "expected_energy_kwh": 0.0007895717428816405,
+      "expected_co2_g": 0.2037017308530123
+    },
+    {
+      "difficulty": 2,
+      "ci_bucket": 5,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 294.23941913439637,
+      "expected_acc": 0.9305555555555556,
+      "expected_energy_kwh": 0.0007895717428816405,
+      "expected_co2_g": 0.23232313099042687
+    },
+    {
+      "difficulty": 2,
+      "ci_bucket": 6,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 328.56947667804326,
+      "expected_acc": 0.9305555555555556,
+      "expected_energy_kwh": 0.0007895717428816405,
+      "expected_co2_g": 0.25942917435839113
+    },
+    {
+      "difficulty": 2,
+      "ci_bucket": 7,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 363.61473804100234,
+      "expected_acc": 0.9305555555555556,
+      "expected_energy_kwh": 0.0007895717428816405,
+      "expected_co2_g": 0.2870999224524854
+    },
+    {
+      "difficulty": 2,
+      "ci_bucket": 8,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 406.5666059225512,
+      "expected_acc": 0.9305555555555556,
+      "expected_energy_kwh": 0.0007895717428816405,
+      "expected_co2_g": 0.3210135036357419
+    },
+    {
+      "difficulty": 2,
+      "ci_bucket": 9,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 473.64540386803185,
+      "expected_acc": 0.9305555555555556,
+      "expected_energy_kwh": 0.0007895717428816405,
+      "expected_co2_g": 0.37397702703996044
+    },
+    {
+      "difficulty": 3,
+      "ci_bucket": 0,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 112.39280182232346,
+      "expected_acc": 0.8333333333333334,
+      "expected_energy_kwh": 0.0013181652410342334,
+      "expected_co2_g": 0.14815228470463584
+    },
+    {
+      "difficulty": 3,
+      "ci_bucket": 1,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 149.74063708759954,
+      "expected_acc": 0.8333333333333334,
+      "expected_energy_kwh": 0.0013181652410342334,
+      "expected_co2_g": 0.1973829029791953
+    },
+    {
+      "difficulty": 3,
+      "ci_bucket": 2,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 184.5628734321551,
+      "expected_acc": 0.8333333333333334,
+      "expected_energy_kwh": 0.0013181652410342334,
+      "expected_co2_g": 0.24328436454366745
+    },
+    {
+      "difficulty": 3,
+      "ci_bucket": 3,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 221.03186363636362,
+      "expected_acc": 0.8333333333333334,
+      "expected_energy_kwh": 0.0013181652410342334,
+      "expected_co2_g": 0.2913565198064731
+    },
+    {
+      "difficulty": 3,
+      "ci_bucket": 4,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 257.9901480637813,
+      "expected_acc": 0.8333333333333334,
+      "expected_energy_kwh": 0.0013181652410342334,
+      "expected_co2_g": 0.34007364570695187
+    },
+    {
+      "difficulty": 3,
+      "ci_bucket": 5,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 294.23941913439637,
+      "expected_acc": 0.8333333333333334,
+      "expected_energy_kwh": 0.0013181652410342334,
+      "expected_co2_g": 0.3878561748450644
+    },
+    {
+      "difficulty": 3,
+      "ci_bucket": 6,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 328.56947667804326,
+      "expected_acc": 0.8333333333333334,
+      "expected_energy_kwh": 0.0013181652410342334,
+      "expected_co2_g": 0.4331088634218048
+    },
+    {
+      "difficulty": 3,
+      "ci_bucket": 7,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 363.61473804100234,
+      "expected_acc": 0.8333333333333334,
+      "expected_energy_kwh": 0.0013181652410342334,
+      "expected_co2_g": 0.4793043088134175
+    },
+    {
+      "difficulty": 3,
+      "ci_bucket": 8,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 406.5666059225512,
+      "expected_acc": 0.8333333333333334,
+      "expected_energy_kwh": 0.0013181652410342334,
+      "expected_co2_g": 0.5359219680923699
+    },
+    {
+      "difficulty": 3,
+      "ci_bucket": 9,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 473.64540386803185,
+      "expected_acc": 0.8333333333333334,
+      "expected_energy_kwh": 0.0013181652410342334,
+      "expected_co2_g": 0.624342907954461
+    },
+    {
+      "difficulty": 4,
+      "ci_bucket": 0,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 112.39280182232346,
+      "expected_acc": 0.7669902912621359,
+      "expected_energy_kwh": 0.0013181733845348583,
+      "expected_co2_g": 0.1481531999754877
+    },
+    {
+      "difficulty": 4,
+      "ci_bucket": 1,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 149.74063708759954,
+      "expected_acc": 0.7669902912621359,
+      "expected_energy_kwh": 0.0013181733845348583,
+      "expected_co2_g": 0.19738412239216702
+    },
+    {
+      "difficulty": 4,
+      "ci_bucket": 2,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 184.5628734321551,
+      "expected_acc": 0.7669902912621359,
+      "expected_energy_kwh": 0.0013181733845348583,
+      "expected_co2_g": 0.24328586753154258
+    },
+    {
+      "difficulty": 4,
+      "ci_bucket": 3,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 221.03186363636362,
+      "expected_acc": 0.7669902912621359,
+      "expected_energy_kwh": 0.0013181733845348583,
+      "expected_co2_g": 0.2913583197795927
+    },
+    {
+      "difficulty": 4,
+      "ci_bucket": 4,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 257.9901480637813,
+      "expected_acc": 0.7669902912621359,
+      "expected_energy_kwh": 0.0013181733845348583,
+      "expected_co2_g": 0.3400757466498838
+    },
+    {
+      "difficulty": 4,
+      "ci_bucket": 5,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 294.23941913439637,
+      "expected_acc": 0.7669902912621359,
+      "expected_energy_kwh": 0.0013181733845348583,
+      "expected_co2_g": 0.38785857098395804
+    },
+    {
+      "difficulty": 4,
+      "ci_bucket": 6,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 328.56947667804326,
+      "expected_acc": 0.7669902912621359,
+      "expected_energy_kwh": 0.0013181733845348583,
+      "expected_co2_g": 0.43311153912754347
+    },
+    {
+      "difficulty": 4,
+      "ci_bucket": 7,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 363.61473804100234,
+      "expected_acc": 0.7669902912621359,
+      "expected_energy_kwh": 0.0013181733845348583,
+      "expected_co2_g": 0.47930726991026396
+    },
+    {
+      "difficulty": 4,
+      "ci_bucket": 8,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 406.5666059225512,
+      "expected_acc": 0.7669902912621359,
+      "expected_energy_kwh": 0.0013181733845348583,
+      "expected_co2_g": 0.5359252789677793
+    },
+    {
+      "difficulty": 4,
+      "ci_bucket": 9,
+      "budget": 8000,
+      "ci_repr_gco2_kwh": 473.64540386803185,
+      "expected_acc": 0.7669902912621359,
+      "expected_energy_kwh": 0.0013181733845348583,
+      "expected_co2_g": 0.6243467650861034
+    },
+    {
+      "difficulty": 5,
+      "ci_bucket": 0,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 112.39280182232346,
+      "expected_acc": 0.6822429906542056,
+      "expected_energy_kwh": 0.0007895406857725624,
+      "expected_co2_g": 0.08873868982669697
+    },
+    {
+      "difficulty": 5,
+      "ci_bucket": 1,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 149.74063708759954,
+      "expected_acc": 0.6822429906542056,
+      "expected_energy_kwh": 0.0007895406857725624,
+      "expected_co2_g": 0.11822632529416373
+    },
+    {
+      "difficulty": 5,
+      "ci_bucket": 2,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 184.5628734321551,
+      "expected_acc": 0.6822429906542056,
+      "expected_energy_kwh": 0.0007895406857725624,
+      "expected_co2_g": 0.14571989765777837
+    },
+    {
+      "difficulty": 5,
+      "ci_bucket": 3,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 221.03186363636362,
+      "expected_acc": 0.6822429906542056,
+      "expected_energy_kwh": 0.0007895406857725624,
+      "expected_co2_g": 0.17451364919304202
+    },
+    {
+      "difficulty": 5,
+      "ci_bucket": 4,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 257.9901480637813,
+      "expected_acc": 0.6822429906542056,
+      "expected_energy_kwh": 0.0007895406857725624,
+      "expected_co2_g": 0.2036937184248428
+    },
+    {
+      "difficulty": 5,
+      "ci_bucket": 5,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 294.23941913439637,
+      "expected_acc": 0.6822429906542056,
+      "expected_energy_kwh": 0.0007895406857725624,
+      "expected_co2_g": 0.23231399276469172
+    },
+    {
+      "difficulty": 5,
+      "ci_bucket": 6,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 328.56947667804326,
+      "expected_acc": 0.6822429906542056,
+      "expected_energy_kwh": 0.0007895406857725624,
+      "expected_co2_g": 0.2594189699403142
+    },
+    {
+      "difficulty": 5,
+      "ci_bucket": 7,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 363.61473804100234,
+      "expected_acc": 0.6822429906542056,
+      "expected_energy_kwh": 0.0007895406857725624,
+      "expected_co2_g": 0.2870886296299036
+    },
+    {
+      "difficulty": 5,
+      "ci_bucket": 8,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 406.5666059225512,
+      "expected_acc": 0.6822429906542056,
+      "expected_energy_kwh": 0.0007895406857725624,
+      "expected_co2_g": 0.3210008768523142
+    },
+    {
+      "difficulty": 5,
+      "ci_bucket": 9,
+      "budget": 5000,
+      "ci_repr_gco2_kwh": 473.64540386803185,
+      "expected_acc": 0.6822429906542056,
+      "expected_energy_kwh": 0.0007895406857725624,
+      "expected_co2_g": 0.37396231698298815
+    },
+    {
+      "difficulty": 6,
+      "ci_bucket": 0,
+      "budget": 16000,
+      "ci_repr_gco2_kwh": 112.39280182232346,
+      "expected_acc": 0.6333333333333333,
+      "expected_energy_kwh": 0.002982329358775153,
+      "expected_co2_g": 0.33519235258971275
+    },
+    {
+      "difficulty": 6,
+      "ci_bucket": 1,
+      "budget": 16000,
+      "ci_repr_gco2_kwh": 149.74063708759954,
+      "expected_acc": 0.6333333333333333,
+      "expected_energy_kwh": 0.002982329358775153,
+      "expected_co2_g": 0.4465758981880436
+    },
+    {
+      "difficulty": 6,
+      "ci_bucket": 2,
+      "budget": 16000,
+      "ci_repr_gco2_kwh": 184.5628734321551,
+      "expected_acc": 0.6333333333333333,
+      "expected_energy_kwh": 0.002982329358775153,
+      "expected_co2_g": 0.5504272759766189
+    },
+    {
+      "difficulty": 6,
+      "ci_bucket": 3,
+      "budget": 16000,
+      "ci_repr_gco2_kwh": 221.03186363636362,
+      "expected_acc": 0.6333333333333333,
+      "expected_energy_kwh": 0.002982329358775153,
+      "expected_co2_g": 0.6591898161475134
+    },
+    {
+      "difficulty": 6,
+      "ci_bucket": 4,
+      "budget": 16000,
+      "ci_repr_gco2_kwh": 257.9901480637813,
+      "expected_acc": 0.6333333333333333,
+      "expected_energy_kwh": 0.002982329358775153,
+      "expected_co2_g": 0.7694115928453636
+    },
+    {
+      "difficulty": 6,
+      "ci_bucket": 5,
+      "budget": 16000,
+      "ci_repr_gco2_kwh": 294.23941913439637,
+      "expected_acc": 0.6333333333333333,
+      "expected_energy_kwh": 0.002982329358775153,
+      "expected_co2_g": 0.8775188581934578
+    },
+    {
+      "difficulty": 6,
+      "ci_bucket": 6,
+      "budget": 16000,
+      "ci_repr_gco2_kwh": 328.56947667804326,
+      "expected_acc": 0.6333333333333333,
+      "expected_energy_kwh": 0.002982329358775153,
+      "expected_co2_g": 0.9799023966943163
+    },
+    {
+      "difficulty": 6,
+      "ci_bucket": 7,
+      "budget": 16000,
+      "ci_repr_gco2_kwh": 363.61473804100234,
+      "expected_acc": 0.6333333333333333,
+      "expected_energy_kwh": 0.002982329358775153,
+      "expected_co2_g": 1.0844189085430178
+    },
+    {
+      "difficulty": 6,
+      "ci_bucket": 8,
+      "budget": 16000,
+      "ci_repr_gco2_kwh": 406.5666059225512,
+      "expected_acc": 0.6333333333333333,
+      "expected_energy_kwh": 0.002982329358775153,
+      "expected_co2_g": 1.2125155251403925
+    },
+    {
+      "difficulty": 6,
+      "ci_bucket": 9,
+      "budget": 16000,
+      "ci_repr_gco2_kwh": 473.64540386803185,
+      "expected_acc": 0.6333333333333333,
+      "expected_energy_kwh": 0.002982329358775153,
+      "expected_co2_g": 1.4125665936045457
+    }
+  ],
+  "frontier": {
+    "0": [
+      {
+        "budget": 128,
+        "n": 80,
+        "acc": 0.5,
+        "acc_se": 0.0562543950463012,
+        "energy_kwh": 1.9275763847601155e-05,
+        "think_tokens": 128.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 19132.98928956902
+      },
+      {
+        "budget": 256,
+        "n": 80,
+        "acc": 0.8625,
+        "acc_se": 0.038745150778655646,
+        "energy_kwh": 3.822209756021285e-05,
+        "think_tokens": 256.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 655.0616772241871
+      },
+      {
+        "budget": 512,
+        "n": 80,
+        "acc": 0.8875,
+        "acc_se": 0.0355505968544673,
+        "energy_kwh": 7.638644279551496e-05,
+        "think_tokens": 512.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 83.40703176925763
+      },
+      {
+        "budget": 1024,
+        "n": 80,
+        "acc": 0.8625,
+        "acc_se": 0.03874515077865563,
+        "energy_kwh": 0.00015349946188248682,
+        "think_tokens": 1024.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 1500,
+        "n": 80,
+        "acc": 0.9,
+        "acc_se": 0.03375263702778072,
+        "energy_kwh": 0.0002262539028267128,
+        "think_tokens": 1500.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 44.38153422186959
+      },
+      {
+        "budget": 2000,
+        "n": 80,
+        "acc": 0.875,
+        "acc_se": 0.037208784861724194,
+        "energy_kwh": 0.0003035348286021689,
+        "think_tokens": 2000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 3000,
+        "n": 80,
+        "acc": 0.9,
+        "acc_se": 0.03375263702778072,
+        "energy_kwh": 0.0004612268152593796,
+        "think_tokens": 3000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 4000,
+        "n": 80,
+        "acc": 0.9125,
+        "acc_se": 0.03179119972172857,
+        "energy_kwh": 0.0006233174972196027,
+        "think_tokens": 4000.0,
+        "on_front": true,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 5000,
+        "n": 80,
+        "acc": 0.925,
+        "acc_se": 0.029633841414201185,
+        "energy_kwh": 0.0007895512389445107,
+        "think_tokens": 5000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": null
+      },
+      {
+        "budget": 6000,
+        "n": 80,
+        "acc": 0.9,
+        "acc_se": 0.03375263702778072,
+        "energy_kwh": 0.0009605415202218033,
+        "think_tokens": 6000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 8000,
+        "n": 80,
+        "acc": 0.9,
+        "acc_se": 0.033752637027780724,
+        "energy_kwh": 0.0013181609278122542,
+        "think_tokens": 8000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 16000,
+        "n": 80,
+        "acc": 0.8875,
+        "acc_se": 0.03555059685446731,
+        "energy_kwh": 0.0029825876831886798,
+        "think_tokens": 16000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      }
+    ],
+    "1": [
+      {
+        "budget": 128,
+        "n": 34,
+        "acc": 0.6470588235294118,
+        "acc_se": 0.0831890330807703,
+        "energy_kwh": 1.9275368276365323e-05,
+        "think_tokens": 128.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 7761.7819260204615
+      },
+      {
+        "budget": 256,
+        "n": 34,
+        "acc": 0.7941176470588235,
+        "acc_se": 0.07038741487212932,
+        "energy_kwh": 3.822189691258148e-05,
+        "think_tokens": 256.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 312.83767405980325
+      },
+      {
+        "budget": 512,
+        "n": 34,
+        "acc": 0.7941176470588235,
+        "acc_se": 0.07038741487212932,
+        "energy_kwh": 7.638634059514953e-05,
+        "think_tokens": 512.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 1024,
+        "n": 34,
+        "acc": 0.8235294117647058,
+        "acc_se": 0.06636189115503131,
+        "energy_kwh": 0.00015349827434762566,
+        "think_tokens": 1024.0,
+        "on_front": true,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 1500,
+        "n": 34,
+        "acc": 0.8529411764705882,
+        "acc_se": 0.06165213406602946,
+        "energy_kwh": 0.0002262540116140857,
+        "think_tokens": 1500.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 40.05483844258759
+      },
+      {
+        "budget": 2000,
+        "n": 34,
+        "acc": 0.8235294117647058,
+        "acc_se": 0.06636189115503131,
+        "energy_kwh": 0.0003035351410760672,
+        "think_tokens": 2000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 3000,
+        "n": 34,
+        "acc": 0.8235294117647058,
+        "acc_se": 0.06636189115503131,
+        "energy_kwh": 0.00046122649036691777,
+        "think_tokens": 3000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 4000,
+        "n": 34,
+        "acc": 0.8235294117647058,
+        "acc_se": 0.06636189115503131,
+        "energy_kwh": 0.0006233164851464712,
+        "think_tokens": 4000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 5000,
+        "n": 34,
+        "acc": 0.8529411764705882,
+        "acc_se": 0.06165213406602946,
+        "energy_kwh": 0.0007895498497015716,
+        "think_tokens": 5000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 6000,
+        "n": 34,
+        "acc": 0.8823529411764706,
+        "acc_se": 0.056086034661505434,
+        "energy_kwh": 0.0009605414497731379,
+        "think_tokens": 6000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": null
+      },
+      {
+        "budget": 8000,
+        "n": 34,
+        "acc": 0.8823529411764706,
+        "acc_se": 0.056086034661505434,
+        "energy_kwh": 0.0013181596424222573,
+        "think_tokens": 8000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 16000,
+        "n": 34,
+        "acc": 0.8823529411764706,
+        "acc_se": 0.056086034661505434,
+        "energy_kwh": 0.0029826028787424165,
+        "think_tokens": 16000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      }
+    ],
+    "2": [
+      {
+        "budget": 128,
+        "n": 72,
+        "acc": 0.5277777777777778,
+        "acc_se": 0.05924743948371488,
+        "energy_kwh": 1.9283063224019924e-05,
+        "think_tokens": 128.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 15397.728867353757
+      },
+      {
+        "budget": 256,
+        "n": 72,
+        "acc": 0.8194444444444444,
+        "acc_se": 0.04564949854152485,
+        "energy_kwh": 3.8225250684214646e-05,
+        "think_tokens": 256.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 295.46865809303614
+      },
+      {
+        "budget": 512,
+        "n": 72,
+        "acc": 0.7916666666666666,
+        "acc_se": 0.04819715314419524,
+        "energy_kwh": 7.638960462486484e-05,
+        "think_tokens": 512.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 1024,
+        "n": 72,
+        "acc": 0.8472222222222222,
+        "acc_se": 0.042697219026612304,
+        "energy_kwh": 0.00015351884508657128,
+        "think_tokens": 1024.0,
+        "on_front": true,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 1500,
+        "n": 72,
+        "acc": 0.875,
+        "acc_se": 0.039249114101422455,
+        "energy_kwh": 0.0002262504575339457,
+        "think_tokens": 1500.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 98.62143860100267
+      },
+      {
+        "budget": 2000,
+        "n": 72,
+        "acc": 0.8611111111111112,
+        "acc_se": 0.04104253469235572,
+        "energy_kwh": 0.0003035367375184793,
+        "think_tokens": 2000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 3000,
+        "n": 72,
+        "acc": 0.8472222222222222,
+        "acc_se": 0.042697219026612304,
+        "energy_kwh": 0.00046123363194013327,
+        "think_tokens": 3000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 4000,
+        "n": 72,
+        "acc": 0.8888888888888888,
+        "acc_se": 0.03729694925763062,
+        "energy_kwh": 0.0006233345961224241,
+        "think_tokens": 4000.0,
+        "on_front": true,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 5000,
+        "n": 72,
+        "acc": 0.9305555555555556,
+        "acc_se": 0.03016898733641694,
+        "energy_kwh": 0.0007895717428816405,
+        "think_tokens": 5000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": null
+      },
+      {
+        "budget": 6000,
+        "n": 72,
+        "acc": 0.9027777777777778,
+        "acc_se": 0.03515960825311634,
+        "energy_kwh": 0.0009605364779454612,
+        "think_tokens": 6000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 8000,
+        "n": 72,
+        "acc": 0.9027777777777778,
+        "acc_se": 0.03515960825311634,
+        "energy_kwh": 0.0013181844261610546,
+        "think_tokens": 8000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 16000,
+        "n": 72,
+        "acc": 0.9027777777777778,
+        "acc_se": 0.035159608253116335,
+        "energy_kwh": 0.0029831826904669033,
+        "think_tokens": 16000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      }
+    ],
+    "3": [
+      {
+        "budget": 128,
+        "n": 84,
+        "acc": 0.36904761904761907,
+        "acc_se": 0.05296639920604616,
+        "energy_kwh": 1.9276897223990318e-05,
+        "think_tokens": 128.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 11937.845525673512
+      },
+      {
+        "budget": 256,
+        "n": 84,
+        "acc": 0.5952380952380952,
+        "acc_se": 0.05387733783991092,
+        "energy_kwh": 3.822424209489112e-05,
+        "think_tokens": 256.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 1559.8953513894598
+      },
+      {
+        "budget": 512,
+        "n": 84,
+        "acc": 0.6547619047619048,
+        "acc_se": 0.05218696149243465,
+        "energy_kwh": 7.63830900399083e-05,
+        "think_tokens": 512.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 1234.8216757812222
+      },
+      {
+        "budget": 1024,
+        "n": 84,
+        "acc": 0.75,
+        "acc_se": 0.04752931878933585,
+        "energy_kwh": 0.00015351009315786208,
+        "think_tokens": 1024.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 238.09220350393812
+      },
+      {
+        "budget": 1500,
+        "n": 84,
+        "acc": 0.7619047619047619,
+        "acc_se": 0.04675054225464914,
+        "energy_kwh": 0.00022625769932382484,
+        "think_tokens": 1500.0,
+        "on_front": true,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 2000,
+        "n": 84,
+        "acc": 0.7857142857142857,
+        "acc_se": 0.045039119132975994,
+        "energy_kwh": 0.00030351200497474764,
+        "think_tokens": 2000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 74.44829166940274
+      },
+      {
+        "budget": 3000,
+        "n": 84,
+        "acc": 0.7857142857142857,
+        "acc_se": 0.045039119132975994,
+        "energy_kwh": 0.0004612253989239169,
+        "think_tokens": 3000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 4000,
+        "n": 84,
+        "acc": 0.8095238095238095,
+        "acc_se": 0.043101870271928744,
+        "energy_kwh": 0.0006233249016259308,
+        "think_tokens": 4000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 35.301092657044606
+      },
+      {
+        "budget": 5000,
+        "n": 84,
+        "acc": 0.7976190476190477,
+        "acc_se": 0.04410050166290234,
+        "energy_kwh": 0.0007895698805332271,
+        "think_tokens": 5000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 6000,
+        "n": 84,
+        "acc": 0.8214285714285714,
+        "acc_se": 0.04203894830190181,
+        "energy_kwh": 0.0009605598427768579,
+        "think_tokens": 6000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 33.29021866776711
+      },
+      {
+        "budget": 8000,
+        "n": 84,
+        "acc": 0.8333333333333334,
+        "acc_se": 0.04090672447281799,
+        "energy_kwh": 0.0013181652410342334,
+        "think_tokens": 8000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": null
+      },
+      {
+        "budget": 16000,
+        "n": 84,
+        "acc": 0.7976190476190477,
+        "acc_se": 0.04410050166290234,
+        "energy_kwh": 0.0029800429825653976,
+        "think_tokens": 16000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      }
+    ],
+    "4": [
+      {
+        "budget": 128,
+        "n": 103,
+        "acc": 0.22330097087378642,
+        "acc_se": 0.041235531898914324,
+        "energy_kwh": 1.9279565689477347e-05,
+        "think_tokens": 128.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 4099.81873609224
+      },
+      {
+        "budget": 256,
+        "n": 103,
+        "acc": 0.30097087378640774,
+        "acc_se": 0.045416094465039504,
+        "energy_kwh": 3.82242820079975e-05,
+        "think_tokens": 256.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 3816.072930021417
+      },
+      {
+        "budget": 512,
+        "n": 103,
+        "acc": 0.44660194174757284,
+        "acc_se": 0.04922424153458936,
+        "energy_kwh": 7.638683042667978e-05,
+        "think_tokens": 512.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 1258.8278345576175
+      },
+      {
+        "budget": 1024,
+        "n": 103,
+        "acc": 0.5436893203883495,
+        "acc_se": 0.049318019942204167,
+        "energy_kwh": 0.00015351205436557965,
+        "think_tokens": 1024.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 934.2835973283491
+      },
+      {
+        "budget": 1500,
+        "n": 103,
+        "acc": 0.6116504854368932,
+        "acc_se": 0.04825729337356393,
+        "energy_kwh": 0.00022625352734325312,
+        "think_tokens": 1500.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 502.5569908212329
+      },
+      {
+        "budget": 2000,
+        "n": 103,
+        "acc": 0.6504854368932039,
+        "acc_se": 0.04721188506097174,
+        "energy_kwh": 0.0003035282487491781,
+        "think_tokens": 2000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 184.69227866178215
+      },
+      {
+        "budget": 3000,
+        "n": 103,
+        "acc": 0.6796116504854369,
+        "acc_se": 0.046202840822800406,
+        "energy_kwh": 0.0004612295549611741,
+        "think_tokens": 3000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 179.6822970774082
+      },
+      {
+        "budget": 4000,
+        "n": 103,
+        "acc": 0.7087378640776699,
+        "acc_se": 0.04498676320572924,
+        "energy_kwh": 0.00062332795901088,
+        "think_tokens": 4000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 115.16302299598718
+      },
+      {
+        "budget": 5000,
+        "n": 103,
+        "acc": 0.6893203883495146,
+        "acc_se": 0.04582124160161548,
+        "energy_kwh": 0.0007895669823201458,
+        "think_tokens": 5000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 6000,
+        "n": 103,
+        "acc": 0.7475728155339806,
+        "acc_se": 0.043012503996908785,
+        "energy_kwh": 0.000960545152915766,
+        "think_tokens": 6000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 54.295142305310975
+      },
+      {
+        "budget": 8000,
+        "n": 103,
+        "acc": 0.7669902912621359,
+        "acc_se": 0.04185832598928314,
+        "energy_kwh": 0.0013181733845348583,
+        "think_tokens": 8000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": null
+      },
+      {
+        "budget": 16000,
+        "n": 103,
+        "acc": 0.7378640776699029,
+        "acc_se": 0.04354631077260595,
+        "energy_kwh": 0.0029820336818005195,
+        "think_tokens": 16000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      }
+    ],
+    "5": [
+      {
+        "budget": 128,
+        "n": 107,
+        "acc": 0.1588785046728972,
+        "acc_se": 0.035506593252441904,
+        "energy_kwh": 1.9275053033329238e-05,
+        "think_tokens": 128.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 2945.4534353970303
+      },
+      {
+        "budget": 256,
+        "n": 107,
+        "acc": 0.205607476635514,
+        "acc_se": 0.039254015800704846,
+        "energy_kwh": 3.8220874438224924e-05,
+        "think_tokens": 256.0,
+        "on_front": true,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 512,
+        "n": 107,
+        "acc": 0.32710280373831774,
+        "acc_se": 0.04556837693674772,
+        "energy_kwh": 7.638826251197268e-05,
+        "think_tokens": 512.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 1309.602270166676
+      },
+      {
+        "budget": 1024,
+        "n": 107,
+        "acc": 0.40186915887850466,
+        "acc_se": 0.04761979313593581,
+        "energy_kwh": 0.00015349335550564794,
+        "think_tokens": 1024.0,
+        "on_front": true,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 1500,
+        "n": 107,
+        "acc": 0.5233644859813084,
+        "acc_se": 0.048511241723296725,
+        "energy_kwh": 0.0002262518407249304,
+        "think_tokens": 1500.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 357.9610848281942
+      },
+      {
+        "budget": 2000,
+        "n": 107,
+        "acc": 0.5233644859813084,
+        "acc_se": 0.04851124172329671,
+        "energy_kwh": 0.0003035474404355442,
+        "think_tokens": 2000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 3000,
+        "n": 107,
+        "acc": 0.6074766355140186,
+        "acc_se": 0.04742907046004221,
+        "energy_kwh": 0.00046122752131624514,
+        "think_tokens": 3000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 227.72877616406012
+      },
+      {
+        "budget": 4000,
+        "n": 107,
+        "acc": 0.6261682242990654,
+        "acc_se": 0.04699273118994852,
+        "energy_kwh": 0.0006233132031407932,
+        "think_tokens": 4000.0,
+        "on_front": true,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 5000,
+        "n": 107,
+        "acc": 0.6822429906542056,
+        "acc_se": 0.04522350077382033,
+        "energy_kwh": 0.0007895406857725624,
+        "think_tokens": 5000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": null
+      },
+      {
+        "budget": 6000,
+        "n": 107,
+        "acc": 0.6448598130841121,
+        "acc_se": 0.04648144634449117,
+        "energy_kwh": 0.0009605314357085749,
+        "think_tokens": 6000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 8000,
+        "n": 107,
+        "acc": 0.6448598130841121,
+        "acc_se": 0.04648144634449118,
+        "energy_kwh": 0.0013181582716465128,
+        "think_tokens": 8000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 16000,
+        "n": 107,
+        "acc": 0.6728971962616822,
+        "acc_se": 0.04556837693674772,
+        "energy_kwh": 0.002983989459364641,
+        "think_tokens": 16000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      }
+    ],
+    "6": [
+      {
+        "budget": 128,
+        "n": 30,
+        "acc": 0.0,
+        "acc_se": 0.0,
+        "energy_kwh": 1.9282488558610356e-05,
+        "think_tokens": 128.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 678.8100507025084
+      },
+      {
+        "budget": 256,
+        "n": 30,
+        "acc": 0.0,
+        "acc_se": 0.0,
+        "energy_kwh": 3.8225508569946126e-05,
+        "think_tokens": 256.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 512,
+        "n": 30,
+        "acc": 0.0,
+        "acc_se": 0.0,
+        "energy_kwh": 7.638818020172739e-05,
+        "think_tokens": 512.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 1024,
+        "n": 30,
+        "acc": 0.03333333333333333,
+        "acc_se": 0.033333333333333326,
+        "energy_kwh": 0.00015351964997512683,
+        "think_tokens": 1024.0,
+        "on_front": true,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 1500,
+        "n": 30,
+        "acc": 0.13333333333333333,
+        "acc_se": 0.06312427686319992,
+        "energy_kwh": 0.00022625205344137294,
+        "think_tokens": 1500.0,
+        "on_front": true,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 2000,
+        "n": 30,
+        "acc": 0.16666666666666666,
+        "acc_se": 0.06920456654478331,
+        "energy_kwh": 0.00030352951654589864,
+        "think_tokens": 2000.0,
+        "on_front": true,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 3000,
+        "n": 30,
+        "acc": 0.3,
+        "acc_se": 0.08509629433967632,
+        "energy_kwh": 0.0004612323384312316,
+        "think_tokens": 3000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 616.8941495541798
+      },
+      {
+        "budget": 4000,
+        "n": 30,
+        "acc": 0.4,
+        "acc_se": 0.09097176522946841,
+        "energy_kwh": 0.0006233347024628382,
+        "think_tokens": 4000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 395.40380788575476
+      },
+      {
+        "budget": 5000,
+        "n": 30,
+        "acc": 0.43333333333333335,
+        "acc_se": 0.09201865544655373,
+        "energy_kwh": 0.0007895748560744742,
+        "think_tokens": 5000.0,
+        "on_front": true,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 6000,
+        "n": 30,
+        "acc": 0.5333333333333333,
+        "acc_se": 0.09264111117062016,
+        "energy_kwh": 0.0009605427178491182,
+        "think_tokens": 6000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": 49.46120326237648
+      },
+      {
+        "budget": 8000,
+        "n": 30,
+        "acc": 0.3333333333333333,
+        "acc_se": 0.08753762190648169,
+        "energy_kwh": 0.0013181827794421996,
+        "think_tokens": 8000.0,
+        "on_front": false,
+        "on_hull": false,
+        "rate_to_next": null
+      },
+      {
+        "budget": 16000,
+        "n": 30,
+        "acc": 0.6333333333333333,
+        "acc_se": 0.08948554539839965,
+        "energy_kwh": 0.002982329358775153,
+        "think_tokens": 16000.0,
+        "on_front": true,
+        "on_hull": true,
+        "rate_to_next": null
+      }
+    ]
+  },
+  "provenance": {
+    "fingerprint": "f9ed9c3b9ade521b",
+    "config_hash": "bdebfcca90e3234493e1d92a641e8bf33d7ea5f7a722da5a57a0fac55f8c9d48",
+    "config": {
+      "run": {
+        "results_dir": "../../data/results",
+        "output_dir": "../../outputs/policies",
+        "models": [
+          "r1-distill-qwen-1.5b",
+          "r1-distill-qwen-7b",
+          "r1-distill-llama-8b"
+        ]
+      },
+      "data": {
+        "judgment": "first_box",
+        "energy": "thinking",
+        "budgets": [
+          128,
+          256,
+          512,
+          1024,
+          1500,
+          2000,
+          3000,
+          4000,
+          5000,
+          6000,
+          8000,
+          16000
+        ]
+      },
+      "carbon": {
+        "csv": "../../data/ci/DE-2024-hourly.csv",
+        "metric": "direct",
+        "n_buckets": 10
+      },
+      "weights": {
+        "levels": "level"
+      },
+      "operating_point": {
+        "tolerance": 2,
+        "sensitivity": [
+          1,
+          5,
+          10
+        ]
+      }
+    },
+    "model": {
+      "name": "r1-distill-qwen-7b",
+      "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60"
+    },
+    "data": {
+      "split": "train",
+      "measurement_hash": "1af6fded497730a1464f8eccfe5c0c721ca9306acfe4e0805bc81cbccb838d88",
+      "items_sha256": "160325f2fcefb1b6c55de10efa4ab64872ae87cd9294a8306d8176ac8bbc987d",
+      "grid_sha256": "d0faf06cc1a2a3e10a417378ab8e51c0b9fe3c43f4e3191a5c2602a56cace621",
+      "questions_by_level": {
+        "0": 80,
+        "1": 34,
+        "2": 72,
+        "3": 84,
+        "4": 103,
+        "5": 107,
+        "6": 30
+      },
+      "budgets": [
+        128,
+        256,
+        512,
+        1024,
+        1500,
+        2000,
+        3000,
+        4000,
+        5000,
+        6000,
+        8000,
+        16000
+      ]
+    },
+    "carbon": {
+      "csv": "../../data/ci/DE-2024-hourly.csv",
+      "sha256": "300a82a9433299c993053c15b8890f7dc0cc76c0281a153dd869a16ba1c9c493",
+      "zone": "Germany",
+      "metric": "direct",
+      "start": "2024-01-01 00:00:00+00:00",
+      "end": "2024-12-31 23:00:00+00:00",
+      "n_hours": 8784,
+      "n_estimated": 0,
+      "n_gaps": 0
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "measurement_hash": "1af6fded497730a1464f8eccfe5c0c721ca9306acfe4e0805bc81cbccb838d88",
+  "items_sha256": "160325f2fcefb1b6c55de10efa4ab64872ae87cd9294a8306d8176ac8bbc987d",
+  "config": {
+    "run": {
+      "schema_version": 1,
+      "output_dir": "runs_pilot",
+      "seed": 42,
+      "store_text": true
+    },
+    "engine": {
+      "dtype": "bfloat16",
+      "max_model_len": 33500,
+      "max_num_seqs": 8,
+      "gpu_memory_utilization": 0.9,
+      "tensor_parallel_size": 1,
+      "enable_prefix_caching": true,
+      "batch_invariant": false
+    },
+    "prompt": {
+      "system": "You are a math problem solver. Think step-by-step.",
+      "think_start": "<think>\n"
+    },
+    "thinking": {
+      "budgets": [
+        128,
+        256,
+        512,
+        1024,
+        1500,
+        2000,
+        3000,
+        4000,
+        5000,
+        6000,
+        8000
+      ],
+      "natural": true,
+      "natural_cap": 32000,
+      "wait": " Wait",
+      "think_end": "</think>",
+      "max_rounds": 1000,
+      "temperature": 0.6,
+      "top_p": 0.95
+    },
+    "answer": {
+      "trigger": "\n\nSo the final answer is \\boxed{",
+      "max_tokens": 512
+    },
+    "split": {
+      "test_fraction": 0.2,
+      "seed": 42
+    },
+    "energy": {
+      "gpu_indices": [
+        0
+      ],
+      "window_size": 256,
+      "idle_seconds": 60,
+      "stable_band_w": 3.0,
+      "stable_seconds": 30,
+      "stable_timeout_s": 900
+    },
+    "models": [
+      {
+        "name": "r1-distill-qwen-1.5b",
+        "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+        "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+        "chat_template_kwargs": {}
+      },
+      {
+        "name": "r1-distill-qwen-7b",
+        "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+        "revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+        "chat_template_kwargs": {}
+      }
+    ],
+    "datasets": [
+      {
+        "name": "gsm8k",
+        "hf_path": "openai/gsm8k",
+        "hf_config": "main",
+        "hf_split": "test",
+        "revision": "main",
+        "n_items": 100,
+        "id_field": "",
+        "id_prefix": "",
+        "question_field": "question",
+        "answer_field": "answer",
+        "gold_format": "gsm8k",
+        "split": "stratified",
+        "level": 0,
+        "level_field": null
+      },
+      {
+        "name": "math500",
+        "hf_path": "HuggingFaceH4/MATH-500",
+        "hf_config": "",
+        "hf_split": "test",
+        "revision": "main",
+        "n_items": 500,
+        "id_field": "unique_id",
+        "id_prefix": "",
+        "question_field": "problem",
+        "answer_field": "answer",
+        "gold_format": "plain",
+        "split": "stratified",
+        "level": null,
+        "level_field": "level"
+      },
+      {
+        "name": "aime24_i",
+        "hf_path": "MathArena/aime_2024_I",
+        "hf_config": "",
+        "hf_split": "train",
+        "revision": "ea5b061c3e8039dc9858defaafc407d04b995e9f",
+        "n_items": 15,
+        "id_field": "problem_idx",
+        "id_prefix": "aime24-I-",
+        "question_field": "problem",
+        "answer_field": "answer",
+        "gold_format": "plain",
+        "split": "train",
+        "level": 6,
+        "level_field": null
+      },
+      {
+        "name": "aime24_ii",
+        "hf_path": "MathArena/aime_2024_II",
+        "hf_config": "",
+        "hf_split": "train",
+        "revision": "29d5d31e9b46e215fc24d9b2a3047506823dd101",
+        "n_items": 15,
+        "id_field": "problem_idx",
+        "id_prefix": "aime24-II-",
+        "question_field": "problem",
+        "answer_field": "answer",
+        "gold_format": "plain",
+        "split": "train",
+        "level": 6,
+        "level_field": null
+      },
+      {
+        "name": "aime25",
+        "hf_path": "MathArena/aime_2025",
+        "hf_config": "",
+        "hf_split": "train",
+        "revision": "main",
+        "n_items": 30,
+        "id_field": "problem_idx",
+        "id_prefix": "aime25-",
+        "question_field": "problem",
+        "answer_field": "answer",
+        "gold_format": "plain",
+        "split": "test",
+        "level": 6,
+        "level_field": null
+      }
+    ]
+  },
+  "model": {
+    "name": "r1-distill-qwen-7b",
+    "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "revision": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+    "chat_template_kwargs": {}
+  },
+  "versions": {
+    "python": "3.12.3",
+    "vllm": "0.29.0",
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "datasets": "5.0.1",
+    "math-verify": "0.9.0",
+    "nvidia-ml-py": "13.610.43"
+  },
+  "system": {
+    "nvidia_driver": "580.178.04",
+    "cuda_driver": "13.0",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA L4",
+        "memory_total_mib": 23034,
+        "power_limit_w": 72.0,
+        "persistence_mode": false
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "started_utc": "2026-10-21T14:01:25Z",
+      "finished_utc": "2026-10-23T21:33:35Z",
+      "idle": {
+        "deep": {
+          "power_w": 15.801249441481716,
+          "seconds": 60.063035111059435,
+          "stable": true
+        },
+        "loaded_start": {
+          "power_w": 27.11076319532073,
+          "seconds": 60.062233890988864,
+          "stable": true
+        },
+        "loaded_end": {
+          "power_w": 28.03592443625305,
+          "seconds": 60.062153606908396,
+          "stable": true
+        }
+      }
+    },
+    {
+      "started_utc": "2026-10-26T10:46:37Z",
+      "finished_utc": null,
+      "idle": {}
+    }
+  ],
+  "tokenizer": {
+    "think_end_id": 151649,
+    "eos_ids": [
+      151643
+    ],
+    "wait_ids": [
+      13824
+    ],
+    "trigger_ids": [
+      271,
+      4416,
+      279,
+      1590,
+      4226,
+      374,
+      1124,
+      79075,
+      90
+    ],
+    "vocab_size": 151665,
+    "prompt_example": "<｜begin▁of▁sentence｜>You are a math problem solver. Think step-by-step.<｜User｜>You have 5 shirts, 6 pairs of pants, and 8 hats.  How many outfits can you make consisting of one shirt, one pair of pants, and one hat?<｜Assistant｜><think>\n"
+  }
+}
