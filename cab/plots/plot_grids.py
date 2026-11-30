@@ -206,6 +206,14 @@ def main(argv=None):
 
     pdir = Path(a.out) if a.out else grid_out
     pdir.mkdir(parents=True, exist_ok=True)
+    # the values behind the figures: one row per grid and model
+    table = [dict(grid=n, model=m, tau=a.tau, mean_ci_g_kwh=r["ci_g_kwh"], natural_mg=r["natural"],
+                  control_mg=r["control_mg"], full_mg=r["full_mg"], saving_mg=r["natural"] - r["full_mg"],
+                  control_vs_natural_pct=r["control"], full_vs_natural_pct=r["full"],
+                  full_vs_control_pct=(r["full_mg"] / r["control_mg"] - 1) * 100,
+                  acc_vs_natural_pp=r["acc"], acc_lo_pp=r["lo"], acc_hi_pp=r["hi"])
+             for m, rows in data.items() for n, r in zip(names, rows)]
+    pd.DataFrame(table).to_csv(pdir / f"grid_tau{a.tau}.csv", index=False)
     with plt.rc_context(FONT):
         for m, rows in data.items():
             emissions(rows, names, colors, edges, pdir / f"grid_tau{a.tau}_emissions_{slug(m)}", ylim)

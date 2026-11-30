@@ -31,13 +31,17 @@ def load(out_dir, model_id, weights):
     p = pd.read_csv(out_dir / model_id / weights / "points.csv").set_index("punkt")
     nat = p.loc["natural"]
     ci = nat.co2_mg / nat.energy_j                      # mean CI in mg per joule
-    d = {"natural": float(nat.co2_mg), "ci_g_kwh": float(ci * 3600), "points": {}}
+    d = {"natural": float(nat.co2_mg), "ci_g_kwh": float(ci * 3600), "points": {}, "rows": []}
     print(f"  natural reasoning {d['natural']:.2f} mg je Anfrage, mittlere CI {d['ci_g_kwh']:.2f} g/kWh")
     for t in TAUS:
         s = p.loc[f"System τ={t}"]
         control = float(s.energy_j * ci)                # same energy, mean CI
         full = float(s.co2_mg)
         d["points"][t] = dict(control=(control / d["natural"] - 1) * 100, full=(full / d["natural"] - 1) * 100)
+        d["rows"].append(dict(model=model_id, tau=t, mean_ci_g_kwh=d["ci_g_kwh"], natural_mg=d["natural"],
+                              control_mg=control, full_mg=full, control_vs_natural_pct=d["points"][t]["control"],
+                              full_vs_natural_pct=d["points"][t]["full"],
+                              full_vs_control_pct=(full / control - 1) * 100))    # one row of split.csv
         print(f"  tau={t:>2}: Kontrolle {control:7.2f} mg ({d['points'][t]['control']:+6.1f} %), "
               f"full system {full:7.2f} mg ({d['points'][t]['full']:+6.1f} %), "
               f"full system gegenueber Kontrolle {(full / control - 1) * 100:+5.1f} %")
@@ -119,6 +123,8 @@ def main(argv=None):
                          f"({', '.join(f'{c:.4f}' for c in cis)} g/kWh). natural reasoning wird dann nicht "
                          "mit dem Jahresmittel bewertet, und die Kontrolle laesst sich so nicht berechnen.")
     ylim = limits(data)
+    # the values behind the bars, next to the folder with the panels
+    pd.DataFrame([r for d in data.values() for r in d["rows"]]).to_csv(pdir.parent / "split.csv", index=False)
     with plt.rc_context(FONT):
         for m, d in data.items():
             panel(d, pdir / f"split_{slug(m)}", ylim)

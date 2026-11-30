@@ -280,6 +280,9 @@ def main(argv=None):
             else:
                 naturals[name] = nat
                 print(f"{name} natural:\n{nat.round(3).to_string()}")
+    if naturals:        # the values behind the natural-reasoning stars; "measured" = judged on the whole answer
+        table = pd.concat([nat.reset_index().assign(model=name, judgment="measured") for name, nat in naturals.items()])
+        table[["model", "level", "n", "acc", "think_tokens", "judgment"]].to_csv(out / "curves_natural.csv", index=False)
     fig_accuracy_panels(models, out, naturals)
     fig_energy(models, out)
     print(f"\nwritten to {out.resolve()}")

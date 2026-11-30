@@ -147,7 +147,7 @@ def legend(path):
          *var,
          mark("Oracle", marker="D", ms=3.4, color=REF),
          mark("Natural reasoning", marker="o", ms=3.6, color=REF),
-         Line2D([], [], color=REF, linewidth=0.7, label="95% interval")]
+         Line2D([], [], color=POINT, linewidth=0.7, label="95% interval")]
     fig = plt.figure(figsize=(7.2, 0.3))
     fig.legend(handles=h, loc="center", ncol=len(h), frameon=False, fontsize=6.5, labelcolor=REF,
                columnspacing=1.2, handletextpad=0.4)
