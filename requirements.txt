@@ -8,8 +8,8 @@ python-dotenv
 pytest
 
 # model and GPU, Linux only: infgen and infserv with a real model
-vllm==0.29.0 ; sys_platform == "linux"               
+vllm==0.34.0 ; sys_platform == "linux"               
 accelerate ; sys_platform == "linux"                 
-datasets==5.0.1 ; sys_platform == "linux"            
+datasets==5.2.0 ; sys_platform == "linux"            
 nvidia-ml-py==13.610.43 ; sys_platform == "linux"    
                      
