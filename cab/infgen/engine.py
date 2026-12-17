@@ -2,13 +2,19 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import os
 import uuid
 
-from vllm import AsyncEngineArgs
-from vllm.v1.engine.async_llm import AsyncLLM
 from .config import Config, ModelCfg
-from .forcing import GenParams, GenResult, TokenCounter, TokenSpec
+from .forcing import WAIT_ARG, GenParams, GenResult, TokenCounter, TokenSpec
+
+log = logging.getLogger("infgen")
+WAIT_PROCESSOR = "cab.infgen.waitproc:WaitProcessor"    # loaded by vLLM in its own processes
+WAIT_VLLM = "0.34.0"        # the interface for logits processors is still changing; checked with this version
+
+# vLLM is imported only where the engine is built and used, so that the checks in this
+# module also run on a machine without vLLM.
 
 
 def load_tokenizer(model: ModelCfg):
@@ -29,20 +35,41 @@ def token_spec(tok, cfg: Config, model: ModelCfg) -> TokenSpec:
         pass                                    # model without generation_config.json
     if not eos:
         raise ValueError(f"{model.name}: kein EOS-Token gefunden")
+    wait = tok.encode(cfg.thinking.wait, add_special_tokens=False)
+    if len(wait) != 1:      # forcing within a single request can put only one token in place of think_end
+        raise ValueError(f"{model.name}: {cfg.thinking.wait!r} ist kein Einzeltoken ({wait})")
     return TokenSpec(
         think_end_id=end[0],
         eos_ids=tuple(sorted(eos)),
-        wait_ids=tuple(tok.encode(cfg.thinking.wait, add_special_tokens=False)),
+        wait_ids=tuple(wait),
         trigger_ids=tuple(tok.encode(cfg.answer.trigger, add_special_tokens=False)),
         vocab_size=len(tok),
     )
 
 
-def prompt_text(tok, cfg: Config, model: ModelCfg, question: str) -> str:
+def _chat(tok, cfg: Config, model: ModelCfg, question: str, generation_prompt: bool = True) -> str:
     messages = [{"role": "system", "content": cfg.prompt.system},
                 {"role": "user", "content": question}]
-    text = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True,
+    return tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=generation_prompt,
                                    **model.chat_template_kwargs)
+
+
+def check_thinking_open(tok, cfg: Config, model: ModelCfg) -> None:
+    """The chat template must not close the thinking phase by itself.
+
+    Models that think only on request get an empty, already closed thinking block from their
+    template. prompt_text would then open a second block behind it.
+    """
+    text = _chat(tok, cfg, model, "1 + 1 = ?")
+    head = _chat(tok, cfg, model, "1 + 1 = ?", generation_prompt=False)
+    opening = text[len(head):] if text.startswith(head) else text     # what the template adds for the answer
+    if cfg.thinking.think_end in opening:
+        raise ValueError(f"{model.name}: das Chat-Template schließt die Thinking-Phase selbst ({opening!r}) – "
+                         f"Thinking über chat_template_kwargs einschalten")
+
+
+def prompt_text(tok, cfg: Config, model: ModelCfg, question: str) -> str:
+    text = _chat(tok, cfg, model, question)
     return text if text.endswith(cfg.prompt.think_start) else text + cfg.prompt.think_start
 
 
@@ -53,6 +80,43 @@ def prompt_ids(tok, text: str) -> list[int]:
     return ids
 
 
+def _check_wait_interface() -> None:
+    """forcing = "wait" needs the logits-processor interface of vLLM's current model runner."""
+    import vllm
+    try:
+        from . import waitproc  # noqa: F401
+    except ImportError as e:
+        raise RuntimeError(f'forcing = "wait" braucht vllm=={WAIT_VLLM}; installiert ist {vllm.__version__} '
+                           f"({e})") from None
+    if vllm.__version__ != WAIT_VLLM:
+        log.warning("Wait-Insertion ist nur mit vllm==%s geprüft, installiert ist %s", WAIT_VLLM, vllm.__version__)
+
+
+def sampling_kwargs(params: GenParams) -> dict:
+    """Arguments for vLLM's SamplingParams.
+
+    Every setting that shapes the token distribution is passed with each request, so the
+    measurement depends neither on the defaults of vLLM nor on those of the model.
+    """
+    kwargs = {
+        "max_tokens": params.max_tokens,
+        "temperature": params.temperature,
+        "top_p": params.top_p,
+        "top_k": params.top_k,
+        "presence_penalty": params.presence_penalty,
+        "min_p": 0.0,                   # off
+        "frequency_penalty": 0.0,       # off
+        "repetition_penalty": 1.0,      # off
+        "seed": params.seed,
+        "stop_token_ids": list(params.stop_ids),
+        "detokenize": False,
+        "skip_special_tokens": False,
+    }
+    if params.wait_id is not None:      # wait insertion inside this request, see waitproc
+        kwargs["extra_args"] = {WAIT_ARG: {"wait_id": params.wait_id, "stop_ids": list(params.stop_ids)}}
+    return kwargs
+
+
 class VLLMEngine:
     """Asynchronous vLLM engine; requests are sent only as token IDs."""
 
@@ -61,6 +125,13 @@ class VLLMEngine:
         if e.batch_invariant:
             os.environ["VLLM_BATCH_INVARIANT"] = "1"   # must be set before the vLLM import
 
+        from vllm import AsyncEngineArgs
+        from vllm.v1.engine.async_llm import AsyncLLM
+
+        processors = None
+        if cfg.thinking.forcing == "wait":
+            _check_wait_interface()
+            processors = [WAIT_PROCESSOR]
 
         args = AsyncEngineArgs(
             model=model.hf_id, revision=model.revision, tokenizer_revision=model.revision,
@@ -68,23 +139,22 @@ class VLLMEngine:
             gpu_memory_utilization=e.gpu_memory_utilization,
             tensor_parallel_size=e.tensor_parallel_size,
             enable_prefix_caching=e.enable_prefix_caching,
+            language_model_only=e.language_model_only,
             generation_config="vllm",     # no model defaults; stop tokens are passed explicitly
             seed=cfg.run.seed,
+            logits_processors=processors,
         )
         self._llm = AsyncLLM.from_engine_args(args)
-        self._warm = [GenParams(16, (), 0.0, 1.0, None),
-                      GenParams(16, (), cfg.thinking.temperature, cfg.thinking.top_p, 1)]
+        self._warm = [GenParams(16, (), 0.0, 1.0, None),      # greedy, as in the answer phase
+                      GenParams(16, (), model.temperature, model.top_p, 1,       # sampled, as in the thinking phase
+                                model.top_k, model.presence_penalty)]
 
     async def generate(self, prompt_ids: list[int], params: GenParams,
                        on_tokens: TokenCounter) -> GenResult:
         from vllm import SamplingParams
         from vllm.sampling_params import RequestOutputKind
 
-        sp = SamplingParams(
-            max_tokens=params.max_tokens, temperature=params.temperature, top_p=params.top_p,
-            seed=params.seed, stop_token_ids=list(params.stop_ids),
-            detokenize=False, skip_special_tokens=False, output_kind=RequestOutputKind.DELTA,
-        )
+        sp = SamplingParams(**sampling_kwargs(params), output_kind=RequestOutputKind.DELTA)
         tokens: list[int] = []
         final = None
         async for out in self._llm.generate({"prompt_token_ids": prompt_ids}, sp, uuid.uuid4().hex):

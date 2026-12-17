@@ -1,4 +1,4 @@
-"""Run diagnosis, not an evaluation: coverage, flags, energy, idle """
+"""Run diagnosis, not an evaluation: coverage, flags, energy, run time, idle """
 from __future__ import annotations
 
 import json
@@ -40,6 +40,7 @@ def report(cfg: Config, model: ModelCfg, items: pd.DataFrame) -> None:
         return
     recs["run"] = pd.Categorical([_label(b) for b in recs["budget"]], categories=runs)
     recs["think_tokens"] = recs["gen_tokens"] - recs["answer_tokens"]
+    recs["energy_kwh"] = recs["energy_kwh"].astype(float)       # empty for the budgets of a sweep
 
     expected = items.groupby("dataset").size()
     coverage = pd.crosstab(recs["dataset"], recs["run"], dropna=False).reindex(expected.index, fill_value=0)
@@ -54,6 +55,9 @@ def report(cfg: Config, model: ModelCfg, items: pd.DataFrame) -> None:
     forced = recs[recs["budget"].notna()]
     off = forced[forced["think_tokens"] != forced["budget"]]
     print(f"\nBudget-Läufe mit Denk-Token ≠ Budget: {len(off)}")
+    if not forced.empty:
+        print("\nWait je Aufgabe (Mittel je Budget)\n"
+              + forced.groupby("run", observed=True)["n_waits"].mean().round(2).to_string())
 
     by_level = recs.groupby(["run", "level"], observed=True).agg(
         n=("correct", "size"), acc=("correct", "mean"), think_tokens=("think_tokens", "mean"),
@@ -61,13 +65,16 @@ def report(cfg: Config, model: ModelCfg, items: pd.DataFrame) -> None:
     print("\nAccuracy je Stufe\n" + by_level["acc"].unstack("run").round(3).to_string())
     print("\nEnergie je Lauf [Wh/Aufgabe, brutto]\n"
           + (1e3 * recs.groupby("run", observed=True)["energy_kwh"].mean()).round(4).to_string())
+    if cfg.thinking.sweep:
+        print("(Sweep: die Budgets sind aus einem Trace abgeschnitten und nicht einzeln gemessen – ohne Energie)")
 
     wins = pd.DataFrame(store.read_jsonl(model_dir / store.WINDOWS))
     if not wins.empty:
         wins["run"] = [_label(b) for b in wins["budget"]]
         e = wins["steady_energy_j"].where(wins["steady"], wins["energy_j"])
         t = wins["steady_duration_s"].where(wins["steady"], wins["duration_s"])
-        cols = {"fenster": ("window_id", "count"), "stationär": ("steady", "mean"),
+        cols = {"fenster": ("window_id", "count"), "anfragen": ("n_requests", "sum"),
+                "dauer_s": ("duration_s", "sum"), "stationär": ("steady", "mean"),
                 "J_je_Token": ("j_per_token", "mean"),
                 "verdrängt": ("preemptions", lambda s: s.sum(min_count=1))}
         idle = meta["sessions"][0]["idle"]
@@ -76,7 +83,10 @@ def report(cfg: Config, model: ModelCfg, items: pd.DataFrame) -> None:
                 wins[f"k_{name}"] = e / (e - idle[name]["power_w"] * t)
                 cols[f"k_{name}"] = (f"k_{name}", "mean")
         table = wins.groupby(["run", "phase"]).agg(**cols)
+        table.insert(3, "s_je_Anfrage", table["dauer_s"] / table["anfragen"])
         print("\nMessfenster\n" + table.reindex(runs, level=0).round(4).to_string())
+        print(f"Laufzeit aller Fenster: {wins['duration_s'].sum() / 3600:.2f} h "
+              f"(ohne Laden, Leerlauf und Aufwärmen)")
 
     print("\nLeerlauf je Sitzung [W] (stabil?)")
     for i, s in enumerate(meta["sessions"]):

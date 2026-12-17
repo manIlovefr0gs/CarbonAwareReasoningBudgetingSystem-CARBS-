@@ -1,0 +1,100 @@
+# =============================================================================
+# MODEL CHECK: first run of a new model – natural reasoning only, 20 questions.
+# It checks the chat template, the thinking switch, the special tokens and the sampling
+# settings before any measurement. The numbers are NOT meaningful.
+#
+#   python main.py infgen configs/infgen/modelcheck.toml
+#   python main.py infgen configs/infgen/modelcheck.toml --diagnose
+#
+# To check another model, add a [[models]] block and run with --model NAME.
+# =============================================================================
+
+[run]
+schema_version = 2
+output_dir     = "runs/modelcheck"
+seed           = 42        # sampling seeds, derived per question and round
+store_text     = true      # store thinking and answer text in the records
+
+[engine]
+dtype                  = "bfloat16"
+max_model_len          = 33500   # ≥ prompt + natural_cap + 1 + trigger + answer.max_tokens
+max_num_seqs           = 8
+gpu_memory_utilization = 0.9
+tensor_parallel_size   = 1
+enable_prefix_caching  = true
+batch_invariant        = false   # true sets VLLM_BATCH_INVARIANT=1; deliberately off
+
+[prompt]
+system      = "You are a math problem solver. Think step-by-step."
+think_start = "<think>\n"        # appended if the chat template does not add it itself
+
+[thinking]
+budgets     = []                 # no forced budgets in this check
+natural     = true
+natural_cap = 32000              # upper limit of the natural run in tokens
+wait        = " Wait"            # must be exactly one token for each model
+think_end   = "</think>"         # must be exactly one token for each model
+max_rounds  = 1000
+
+[answer]                         # greedy, not configurable (measurement contract)
+trigger    = "\n\nSo the final answer is \\boxed{"
+max_tokens = 512
+
+[split]
+test_fraction = 0.2              # not used here: both datasets below are read as "train"
+seed          = 42
+
+[energy]
+gpu_indices      = [0]           # physical GPU (controls vLLM and the measurement)
+window_size      = 32            # tasks per measurement window; ≥ 4 × max_num_seqs
+idle_seconds     = 60
+stable_band_w    = 3.0
+stable_seconds   = 30
+stable_timeout_s = 300
+
+# ------------------------------------------------------------------- Models ---
+# revision: commit hash of the model repository, e.g. from
+#   git ls-remote https://huggingface.co/Qwen/Qwen3.5-2B HEAD
+# Sampling: model card, "Best Practices", thinking mode for text tasks (read on 2026-12-04).
+# The card also lists min_p = 0.0 and repetition_penalty = 1.0; both mean "off" and are
+# fixed to these values in the engine.
+[[models]]
+name                 = "qwen3.5-2b"
+hf_id                = "Qwen/Qwen3.5-2B"
+revision             = "TODO"
+chat_template_kwargs = { enable_thinking = true }   # the model answers without thinking by default
+temperature          = 1.0
+top_p                = 0.95
+top_k                = 20
+presence_penalty     = 1.5
+
+# ----------------------------------------------------------------- Datasets ---
+[[datasets]]
+name           = "gsm8k"
+hf_path        = "openai/gsm8k"
+hf_config      = "main"
+hf_split       = "test"
+revision       = "main"
+n_items        = 10              # the first n_items questions of the dataset
+id_field       = ""
+id_prefix      = ""
+question_field = "question"
+answer_field   = "answer"
+gold_format    = "gsm8k"         # gold = text after "####"
+level          = 0
+split          = "train"
+
+[[datasets]]
+name           = "math500"
+hf_path        = "HuggingFaceH4/MATH-500"
+hf_config      = ""
+hf_split       = "test"
+revision       = "main"
+n_items        = 10
+id_field       = "unique_id"
+id_prefix      = ""
+question_field = "problem"
+answer_field   = "answer"
+gold_format    = "plain"
+level_field    = "level"         # 1–5
+split          = "train"

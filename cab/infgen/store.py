@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+from array import array
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -64,6 +65,47 @@ def write_json(path: Path, obj) -> None:
 def run_file(model_dir: Path, dataset: str, budget: int | None, seed: int) -> Path:
     name = f"WAIT_budget{budget}.jsonl" if budget is not None else f"Baseline_seed{seed}.jsonl"
     return model_dir / dataset / name
+
+
+def trace_file(model_dir: Path, dataset: str, budget: int) -> Path:
+    """Thinking traces forced to `budget`, as token IDs – the source of every smaller budget in a sweep."""
+    return model_dir / dataset / f"TRACE_budget{budget}.jsonl"
+
+
+def append_traces(model_dir: Path, rows: list[dict]) -> None:
+    by_file: dict[Path, list[dict]] = {}
+    for r in rows:
+        by_file.setdefault(trace_file(model_dir, r["dataset"], r["budget"]), []).append(r)
+    for path, part in by_file.items():
+        append_jsonl(path, part)
+
+
+def read_traces(model_dir: Path, datasets: list[str], budget: int) -> dict[str, tuple[array, str]]:
+    """Per question the token IDs and the stop reason of its trace.
+
+    Read line by line and kept as compact arrays, because a trace file holds millions of tokens.
+    A truncated last line (the write was interrupted) is skipped, as in read_jsonl; that question
+    is then traced again.
+    """
+    traces: dict[str, tuple[array, str]] = {}
+    for dataset in datasets:
+        path = trace_file(model_dir, dataset, budget)
+        if not path.exists():
+            continue
+        broken: json.JSONDecodeError | None = None
+        with path.open(encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                if broken is not None:
+                    raise broken                    # a damaged line that is not the last one
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError as e:
+                    broken = e
+                    continue
+                traces[r["sample_id"]] = (array("i", r["tokens"]), r["stop_reason"])
+    return traces
 
 
 def window_tag(budget: int | None) -> str:

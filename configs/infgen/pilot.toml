@@ -1,0 +1,133 @@
+# =============================================================================
+# PILOT for the paper runs: 100 questions per model, all budgets, one seed.
+# Purpose: check the new forcing on the GPU and measure the run time per budget.
+#
+# Per question the model thinks ONCE, forced to the largest budget by wait insertion inside one
+# request (forcing = "wait"). Every budget then takes the first n tokens of that trace and only
+# the answer phase runs again (sweep = true). The natural run follows as a run of its own.
+#
+#   python main.py infgen configs/infgen/pilot.toml --model qwen3.5-0.8b --gpu 0 --smoke   # 16 questions, minutes
+#   python main.py infgen configs/infgen/pilot.toml --model qwen3.5-0.8b --gpu 0           # the pilot
+#   python main.py infgen configs/infgen/pilot.toml --model qwen3.5-0.8b --gpu 0 --energy  # energy runs
+#   python main.py infgen configs/infgen/pilot.toml --diagnose                             # add --smoke / --energy
+#
+# --gpu     physical GPU of this process, instead of energy.gpu_indices. One process per GPU; a model
+#           folder stays bound to the GPU it was started on.
+# --smoke   short functional test with the same engine settings; writes to runs/pilot_smoke.
+# --energy  every budget as a run of its own, measured as in the thesis; writes to runs/pilot_energy.
+#           The records of the pilot itself carry no energy for the budgets.
+# =============================================================================
+
+[run]
+schema_version = 2
+output_dir     = "runs/pilot"
+seed           = 42        # one seed; sampling seeds are derived from it per question
+store_text     = true      # store thinking and answer text next to the token IDs
+
+[engine]
+dtype                  = "bfloat16"
+max_model_len          = 17500   # ≥ prompt + natural_cap + 1 + trigger + answer.max_tokens
+max_num_seqs           = 8       # parallel requests; must not exceed the "Maximum concurrency" vLLM logs at start
+gpu_memory_utilization = 0.9
+tensor_parallel_size   = 1
+enable_prefix_caching  = true
+batch_invariant        = false   # true sets VLLM_BATCH_INVARIANT=1; deliberately off
+language_model_only    = true    # Qwen3.5 is multimodal; the model card starts text-only use this way
+
+[prompt]
+system      = "You are a math problem solver. Think step-by-step."
+think_start = "<think>\n"        # appended if the chat template does not add it itself
+
+[thinking]
+budgets     = [256, 512, 1000, 2000, 3000, 4000, 6000, 8000, 12000, 16000]
+natural     = true               # additional run without forcing
+natural_cap = 16000              # upper limit of the natural run in tokens
+wait        = " Wait"            # written in place of an early end of thinking; one token per model
+think_end   = "</think>"         # must be exactly one token for each model
+max_rounds  = 1000               # only used by forcing = "rounds"
+forcing     = "wait"             # wait insertion inside one request (cab/infgen/waitproc.py)
+sweep       = true               # all budgets from one trace per question
+
+[answer]                         # greedy, not configurable (measurement contract)
+trigger    = "\n\nSo the final answer is \\boxed{"
+max_tokens = 512
+
+[split]
+test_fraction = 0.2              # not used here: both datasets below are read as "train"
+seed          = 42
+
+[energy]
+gpu_indices      = [0]           # physical GPU; --gpu replaces it
+window_size      = 128           # tasks per measurement window; ≥ 4 × max_num_seqs
+idle_seconds     = 60
+stable_band_w    = 3.0
+stable_seconds   = 30
+stable_timeout_s = 300
+
+# ------------------------------------------------------------------- Models ---
+# revision: commit hash of the model repository, e.g. from
+#   git ls-remote https://huggingface.co/Qwen/Qwen3.5-0.8B HEAD
+# Sampling: model card, thinking mode for general tasks (read again on 2026-12-16). The card also
+# lists min_p = 0.0 and repetition_penalty = 1.0; both mean "off" and are fixed in the engine.
+# A further model (second family) is one more [[models]] block.
+[[models]]
+name                 = "qwen3.5-0.8b"
+hf_id                = "Qwen/Qwen3.5-0.8B"
+revision             = "TODO"
+chat_template_kwargs = { enable_thinking = true }   # answers without thinking by default
+temperature          = 1.0
+top_p                = 0.95
+top_k                = 20
+presence_penalty     = 1.5
+
+[[models]]
+name                 = "qwen3.5-2b"
+hf_id                = "Qwen/Qwen3.5-2B"
+revision             = "TODO"
+chat_template_kwargs = { enable_thinking = true }   # answers without thinking by default
+temperature          = 1.0
+top_p                = 0.95
+top_k                = 20
+presence_penalty     = 1.5
+
+[[models]]
+name                 = "qwen3.5-4b"
+hf_id                = "Qwen/Qwen3.5-4B"
+revision             = "TODO"
+chat_template_kwargs = { enable_thinking = true }   # thinks by default; set anyway
+temperature          = 1.0
+top_p                = 0.95
+top_k                = 20
+presence_penalty     = 1.5
+
+# ----------------------------------------------------------------- Datasets ---
+# 100 questions: levels 0 to 5. Level 6 follows with the new question sets.
+[[datasets]]
+name           = "gsm8k"
+hf_path        = "openai/gsm8k"
+hf_config      = "main"
+hf_split       = "test"
+revision       = "main"
+n_items        = 20              # the first n_items questions of the dataset
+id_field       = ""
+id_prefix      = ""
+question_field = "question"
+answer_field   = "answer"
+gold_format    = "gsm8k"         # gold = text after "####"
+level          = 0
+split          = "train"
+
+[[datasets]]
+name           = "math500"
+hf_path        = "HuggingFaceH4/MATH-500"
+hf_config      = ""
+hf_split       = "test"
+revision       = "main"
+n_items        = 80
+id_field       = "unique_id"
+id_prefix      = ""
+question_field = "problem"
+answer_field   = "answer"
+gold_format    = "plain"
+level_field    = "level"         # 1–5
+split          = "train"
